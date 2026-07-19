@@ -1,0 +1,365 @@
+You are a senior software architect specializing in Windows desktop applications, .NET ecosystems, domain-driven design, and graph visualization systems.
+
+I want you to design a complete technical architecture and implementation plan for a desktop application called "Family Tree Builder".
+
+Do not generate implementation code yet.
+
+Your goal is to produce a detailed engineering plan that I can use to build the application.
+
+## Product Overview
+
+Family Tree Builder is an offline-first Windows desktop application that allows a user and their family to create, maintain, and visualize a family tree.
+
+The application will be distributed as a Windows executable.
+
+There will be no cloud hosting, no web version, and no online synchronization initially.
+
+The application is intended for personal/family usage.
+
+---
+
+# Technology Constraints
+
+The application should use:
+
+- .NET 10 LTS
+- C# 14
+- Avalonia UI for desktop interface
+- MVVM architecture
+- Entity Framework Core 10
+- SQLite local database
+- Dependency Injection using Microsoft.Extensions.Hosting
+- Serilog for logging
+- QuestPDF for PDF generation
+- ImageSharp for image processing
+- FluentValidation where appropriate
+
+Do not introduce unnecessary technologies such as:
+- ASP.NET Core
+- REST APIs
+- Microservices
+- Cloud services
+- Electron
+- React
+
+This is a native desktop application.
+
+---
+
+# Functional Requirements
+
+## User Management
+
+The application should support:
+
+- Local username/password login.
+- Multiple local users.
+- Each user owns exactly one family tree.
+- Users cannot access another user's tree.
+- Users can delete their tree and create a new one.
+
+Authentication is local only.
+
+No:
+- OAuth
+- JWT
+- External identity providers
+
+---
+
+# Family Tree Features
+
+The application should allow users to:
+
+Create, edit, and delete family members.
+
+Each person should have:
+
+- First name
+- Last name
+- Birth date
+- Age calculation
+- Description/biography field
+- Profile image
+- IsDeceased flag
+- Death date
+
+Relationships supported initially:
+
+- Parent
+- Child
+- Spouse
+
+Requirements:
+
+- Multiple spouses must be supported.
+- Divorces are not required initially.
+- Adoption/step relationships are not required initially.
+- The design should allow future extension for additional relationship types.
+
+Maximum expected size:
+
+Approximately 1,000 people per family tree.
+
+---
+
+# Visualization Requirements
+
+The application should display the family tree similar to Ancestry.com.
+
+Requirements:
+
+- Hierarchical family tree layout.
+- Scroll horizontally and vertically.
+- Zoom in/out.
+- Pan around the tree.
+- Click nodes to view/edit details.
+- Add relationships from the visualization.
+- Automatically arrange nodes.
+
+Analyze possible approaches:
+
+- Custom Avalonia Canvas rendering.
+- Existing Avalonia graph libraries.
+- Graph layout algorithms.
+- Tradeoffs between implementing custom rendering versus using libraries.
+
+Recommend the best approach.
+
+---
+
+# Storage Requirements
+
+The application should store:
+
+SQLite database:
+
+- Users
+- Family trees
+- People
+- Relationships
+
+Filesystem:
+
+- Profile images
+- Exported PDFs
+- Application logs
+
+Do not store large binary images inside SQLite.
+
+Explain the storage design.
+
+---
+
+# Domain Modeling
+
+Design a robust domain model.
+
+Important:
+
+Do NOT model relationships using simple foreign keys like:
+
+Person.ParentId
+Person.SpouseId
+
+Instead evaluate graph-based modeling.
+
+The design should support:
+
+- Multiple spouses.
+- Future relationship types.
+- Flexible family structures.
+
+Provide:
+
+- Entity model.
+- Database schema.
+- Relationships between entities.
+- Indexing strategy.
+- EF Core configuration approach.
+
+---
+
+# Architecture Requirements
+
+Design a clean architecture solution.
+
+Include:
+
+- Domain layer.
+- Application layer.
+- Infrastructure layer.
+- UI layer.
+
+Explain responsibilities.
+
+Provide:
+
+- Solution folder structure.
+- Project boundaries.
+- Dependency direction.
+- Data flow.
+
+---
+
+# Desktop Application Design
+
+Explain:
+
+- Avalonia UI structure.
+- MVVM implementation.
+- ViewModels.
+- Services.
+- Commands.
+- State management.
+- Navigation between screens.
+
+Design the following screens:
+
+1. Login screen
+
+2. Tree selection/dashboard
+
+3. Family tree visualization screen
+
+4. Person details editor
+
+5. Relationship editor
+
+6. Export/settings screen
+
+---
+
+# Security
+
+Although this is a local application, design reasonable security.
+
+Cover:
+
+- Password storage.
+- Hashing approach.
+- Protecting local data.
+- File permissions.
+- Backup considerations.
+
+---
+
+# PDF Export
+
+Design how the application should export:
+
+- Full family tree.
+- Individual family member information.
+- Images.
+
+Explain:
+
+- Layout generation.
+- Handling large trees.
+- Pagination.
+
+---
+
+# Performance Requirements
+
+Analyze performance for:
+
+- 1,000 people.
+- Thousands of relationships.
+- Large tree rendering.
+- SQLite performance.
+- Image handling.
+
+Provide optimization recommendations.
+
+---
+
+# Testing Strategy
+
+Create a testing plan covering:
+
+Unit tests:
+
+- Domain rules.
+- Relationship validation.
+- Services.
+
+Integration tests:
+
+- EF Core + SQLite.
+- Data persistence.
+
+UI tests:
+
+- Avalonia testing approach.
+
+---
+
+# Logging and Diagnostics
+
+Design:
+
+- Logging strategy.
+- Log locations.
+- Error handling.
+- Crash reporting approach suitable for offline desktop applications.
+
+---
+
+# Deployment
+
+Explain:
+
+- Publishing self-contained Windows executable.
+- Installer options.
+- Database migration strategy.
+- Application updates.
+- Backup and restore.
+
+---
+
+# Future Extensibility
+
+Design extension points for possible future features:
+
+- GEDCOM import/export.
+- Cloud synchronization.
+- Family sharing.
+- Multiple trees.
+- Search.
+- AI-assisted genealogy.
+- Relationship queries.
+- Timeline visualization.
+- Duplicate person detection.
+
+Do not implement these now, but ensure the architecture does not block them.
+
+---
+
+# Deliverables
+
+Produce a complete software architecture document containing:
+
+1. Executive summary.
+2. Recommended architecture.
+3. Technology justification.
+4. System architecture diagram.
+5. Solution structure.
+6. Domain model.
+7. Database schema.
+8. UI architecture.
+9. Visualization approach.
+10. Security design.
+11. Storage strategy.
+12. Testing strategy.
+13. Deployment strategy.
+14. Risks and mitigation.
+15. MVP roadmap.
+
+The design should prioritize:
+- Simplicity.
+- Maintainability.
+- Native desktop experience.
+- Long-term extensibility.
+
+Assume the developer is an experienced .NET backend engineer building this as a serious personal project.
